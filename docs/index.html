@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101210">
-<title>新発田 同級生カウンター</title>
-<meta name="description" content="新発田市の人口統計から、あなたと同じ年齢の住民が何人くらいいるかを推計。">
-<link rel="stylesheet" href="./style.css?v=1">
+<title>新潟県 同級生カウンター｜新発田から</title>
+<meta name="description" content="新発田市を初期表示に、新潟県全体と県内30市町村の同い年の住民数を調べられます。">
+<link rel="stylesheet" href="./style.css?v=niigata-2">
 </head>
 <body><main>
 <header class="mast">
   <div class="rail"><span>SHIBATA / OPEN DATA LAB</span><a href="#method">推計方法 ↘</a></div>
-  <div class="mast-inner"><div><span class="tag">年齢別人口 / 01</span><h1>新発田<span>同級生カウンター</span></h1></div>
-  <p>新発田に、同い年は何人いる？</p></div>
-  <p id="status" class="status" role="status">市の人口データを読み込み中…</p>
+  <div class="mast-inner"><div><span class="tag">年齢別人口 / 01</span><h1>新潟県<span>同級生カウンター</span></h1></div>
+  <p id="tagline">新発田市に、同い年は何人いる？</p></div>
+  <div class="area-controls"><label for="area">調べる地域</label><select id="area" disabled><option value="shibata">新発田市（市の月末データ）</option></select><p id="area-note" class="muted">初期表示：新発田市</p></div>
+  <p id="status" class="status" role="status">人口データを読み込み中…</p>
 </header>
 <div class="console">
   <section class="query">
@@ -28,8 +29,8 @@
     <p class="muted privacy">入力した内容は保存・送信しません。</p>
   </section>
   <section class="hero" aria-labelledby="output-title">
-    <span class="kicker">02 / ESTIMATE</span>
-    <h2 id="output-title">新発田に住む同い年</h2>
+    <span id="output-kicker" class="kicker">02 / ESTIMATE</span>
+    <h2 id="output-title">新発田市に住む同い年</h2>
     <div id="result" aria-live="polite" aria-atomic="true">
       <p id="band">生年月日か年齢を入力してください</p>
       <div class="readout"><span id="prefix" hidden>約</span><strong id="estimate">---</strong><span id="unit" hidden>人</span></div>
@@ -39,17 +40,19 @@
   </section>
 </div>
 <section class="panel" id="history" hidden>
-  <span class="kicker">03 / HISTORY</span><h2>その年齢階級の人数をさかのぼる</h2>
+  <span class="kicker">03 / HISTORY</span><h2 id="history-title">その年齢階級の人数をさかのぼる</h2>
   <p id="historyNote" class="muted"></p><div id="trend"></div>
 </section>
 <div class="boards">
-  <section class="panel"><span class="kicker">04 / PYRAMID</span><h2>新発田の人口ピラミッド</h2><div class="legend"><span>← 男性</span><span>年齢階級</span><span>女性 →</span></div><div id="pyramid"></div></section>
+  <section class="panel"><span class="kicker">04 / PYRAMID</span><h2 id="pyramid-title">新発田市の人口ピラミッド</h2><div class="legend"><span>← 男性</span><span>年齢階級</span><span>女性 →</span></div><div id="pyramid"></div></section>
   <div>
-    <section class="panel"><span class="kicker">05 / CITY PROFILE</span><h2>数字で見る新発田</h2><div id="facts"></div></section>
+    <section class="panel"><span class="kicker">05 / CITY PROFILE</span><h2 id="facts-title">数字で見る新発田市</h2><div id="facts"></div></section>
     <section class="panel"><span class="kicker">06 / RANKING</span><h2>年齢階級ランキング</h2><div id="ranking"></div></section>
   </div>
 </div>
-<footer id="method"><h2>推計方法と出典</h2>
-<p>市が公開する5歳階級の合計を5で割り、1歳あたりの人数を概算しています。同じ階級の各年齢は同じ推計値になります。年齢はデータ基準日時点の満年齢を使い、上限のない100歳以上は推計しません。</p>
-<p>出典：<a href="https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html">新発田市オープンデータ「5歳階級別人口」</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。CSVをJSONに加工・集計しています。<a href="https://github.com/kumi0708/shibata-classmate-counter#readme">GitHub / README</a></p>
-</footer></main><script type="module" src="./app.js?v=1"></script></body></html>
+<footer id="method"><h2>数字の見方と出典</h2>
+<p><strong>新発田市の月末データ：</strong>市が公開する5歳階級の合計を5で割り、1歳あたりの人数を概算しています。同じ階級の各年齢は同じ推計値になります。年齢はデータ基準日時点の満年齢を使い、上限のない100歳以上は推計しません。</p>
+<p><strong>県統計：</strong>新潟県全体・30市町村は県の各歳別人口を掲載。年齢不明は年齢別の図・人数に含めず、構成比は総人口を分母に計算。原表が負値の箇所は「表示対象外」とします。100歳以上はまとめて集計されるため、100歳と101歳などの人数は区別できません。</p>
+<p>市データ：<a href="https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html">新発田市オープンデータ「5歳階級別人口」</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。CSVをJSONに加工・集計しています。</p>
+<p>県データ：<a href="https://www.pref.niigata.lg.jp/site/tokei/1282075307357.html">新潟県統計課「人口時系列データ（市町村別）」</a>。各歳別人口を抽出・集計して表示しています。 <a href="https://github.com/kumi0708/shibata-classmate-counter#readme">GitHub / README</a></p>
+</footer></main><script type="module" src="./app.js?v=niigata-2"></script></body></html>

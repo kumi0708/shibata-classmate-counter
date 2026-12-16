@@ -1,23 +1,19 @@
-# Shibata Classmate Counter
+# Niigata Classmate Counter
 
-[Open the app](https://kumi0708.github.io/shibata-classmate-counter/) · [日本語](README.md)
+[Start in Shibata](https://kumi0708.github.io/shibata-classmate-counter/) · [Entire prefecture](https://kumi0708.github.io/shibata-classmate-counter/?area=all) · [日本語](README.md)
 
-How many people your age live in Shibata? This static web app estimates the number of residents of the same age. It does not count school classmates or identify individuals.
+How many Niigata residents are your age? Use the area selector to explore the prefecture or any of its 30 municipalities. Shibata City is the default. Enter a birth date or age, or try the built-in age-20 example. The app shows age counts, historical trends, a population pyramid, and an age-band ranking. It does not count school classmates.
 
-![Desktop interface showing the estimate for age 20](screenshots/classmates-1360.webp)
+![Desktop, all Niigata: published estimate of 16,524 residents aged 20](screenshots/niigata-prefecture-desktop.webp)
 
-1. Enter a date of birth or age as of the data cutoff. The second button tries age 20.
-2. See the one-year estimate, the count and breakdown of the corresponding five-year band, and its share and rank in the city.
-3. Explore historical band counts, the population pyramid and an age-band ranking.
+<img src="screenshots/niigata-shibata-mobile.webp" alt="Shibata City default on mobile" width="320">
 
-<img src="screenshots/classmates-390.webp" alt="Mobile view with inputs, results and historical comparison" width="320">
+## Sources and limitations
 
-## Data and limitations
-
-Source: [Shibata City open data: population by five-year age group](https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted from CSV to JSON. The bundled set contains 107 monthly snapshots from January 2018 through November 2026. The latest snapshot is November 30, 2026 (89,788 residents).
-
-The estimate divides the five-year total by five, assuming equal counts at each age. The open-ended 100+ band is excluded. History shows the full band count at the latest available snapshot of each year, using the age reached as of that date; it does not track the same individuals. For an age-only query, the latest snapshot’s month and day are used as the approximate birthday. Inputs are not stored or sent, and the app needs no API key.
+- **Shibata City monthly data (default):** [City open data, population by five-year age group](https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), January 2018–November 2026. The matching age band is divided by five for an approximate one-year count; history shows the full band count at the final available snapshot of each year.
+- **Prefecture & 30 municipalities:** [Niigata Prefecture Statistics Division, municipal population time series](https://www.pref.niigata.lg.jp/site/tokei/1282075307357.html), October 1 snapshots for 2018–2026. These are published single-year-of-age figures, not five-year bands divided by five. The census baseline changes in 2020 and 2025. Age unknown is included in the headline population but excluded from age-specific charts and counts. Negative values in the source are not displayed as population counts.
+- Choose the prefectural-data version of Shibata to compare it with other municipalities on the same basis. Ages 100+ are only available as an aggregate. For an age-only query, the cutoff month and day form an approximate birthday. Inputs are not stored or sent.
 
 ## Development
 
-With Node.js 20+ and Python 3, run `npm test` and `npm run serve`, then open <http://localhost:8000>. `npm run build` refreshes the bundled population data; update the source list in `scripts/build.mjs` if city CSV URLs change. GitHub Pages serves `/docs` from `main`.
+Node.js 20+ and Python 3. Run `npm test` and `npm run serve`; open <http://localhost:8000>. Use `npm run build` to refresh city data and `python3 scripts/build-prefecture.py` for prefectural data. The converter source links may need updating when the official attachment URLs change. The public site serves `/docs` on `main` with GitHub Pages.

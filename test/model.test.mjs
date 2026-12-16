@@ -19,3 +19,34 @@ test('bundled city data has continuous, reconciled snapshots', () => {
   assert.equal(baseline.total, 89_788);
   assert.equal(estimate(bandFor(baseline.rows, 20)), 731.8);
 });
+
+test('prefectural dataset covers 30 municipalities on the same dates', () => {
+  const data = JSON.parse(readFileSync(new URL('../docs/data/niigata-v1.json', import.meta.url)));
+  const { '150002': pref, ...places } = data.areas;
+  const municipal = Object.values(places);
+  assert.equal(municipal.length, 30);
+  assert.equal(pref.total, 2_039_408);
+  assert.equal(pref.unknown, 25_821);
+  assert.equal(pref.annual.at(-1).ages[20], 16_524);
+  assert.equal(places['151009'].annual.at(-1).ages[20], 8_420);
+  assert.equal(places['152064'].annual.at(-1).ages[20], 667);
+  assert.equal(places['155861'].annual.at(-1).ages[22], -1);
+  for (const place of [pref, ...municipal]) {
+    assert.equal(place.annual.length, 9);
+    for (const [i, row] of place.annual.entries()) {
+      assert.equal(row.date, `${2018 + i}-10-01`);
+      assert.equal(row.ages.length, 101);
+    }
+    assert.equal(place.bands.length, 21);
+    assert.equal(place.annual.at(-1).ages.reduce((n, x) => n + x, 0) + place.unknown, place.total);
+    const latest = place.annual.at(-1).ages;
+    for (const [i, [m, f]] of place.bands.entries()) {
+      assert.equal(m + f, latest.slice(5*i, 5*i+5).reduce((n, x) => n + x, 0));
+    }
+  }
+  for (const [i, p] of pref.annual.entries()) {
+    for (const [age, n] of p.ages.entries()) {
+      assert.equal(municipal.reduce((sum, m) => sum + m.annual[i].ages[age], 0), n);
+    }
+  }
+});

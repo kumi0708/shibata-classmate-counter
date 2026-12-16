@@ -10,3 +10,8 @@
 footer{margin-top:22px;border-top:1px solid var(--hot);padding:13px 0} footer h2{color:var(--ink);margin-bottom:5px} footer p+p {margin-top:8px}
 @media(max-width:700px){main{width:calc(100% - 24px);padding-top:12px}.mast-inner{display:block;padding:14px 0 9px}.mast-inner p{margin-top:4px}.console,.boards{grid-template-columns:1fr}.hero{border-left:0;border-top:1px solid var(--hot);min-height:178px}.query form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 8px}.query label[for=birth]{grid-area:1/1}.query label[for=age]{grid-area:1/2}.query input{grid-row:2}.or{display:none}.actions,#error{grid-column:1/-1}.actions{margin-top:5px}.boards{gap:0}.trend-row{grid-template-columns:58px minmax(0,1fr) 117px;gap:5px}.trend-values small{margin-right:4px}}
 @media(max-width:350px){h1{font-size:1.52rem}.rail{font-size:.63rem}input{padding-inline:5px}.trend-row{font-size:.7rem}}
+.area-controls {display:grid;grid-template-columns:auto minmax(0,20rem) minmax(0,1fr);gap:7px 10px;align-items:center;padding:0 0 10px}
+.area-controls label{margin:0;color:var(--hot)}
+.area-controls select{font:inherit;color:var(--ink);height:44px;min-width:0;width:100%;background:var(--panel);border:1px solid #707267;padding:4px 8px}
+.area-controls select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.area-controls{grid-template-columns:auto minmax(0,1fr)}.area-controls p{grid-column:1/-1}}
